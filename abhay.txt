@@ -1,0 +1,121 @@
+#include <stdio.h>
+
+struct Reading
+{
+    int sno;
+    float voltage;
+    float current;
+    float resistance;
+};
+
+int main()
+{
+    struct Reading r[100];
+    int count = 0;
+    int choice, search, i, found;
+
+    do
+    {
+        printf("\nLAB READINGS\n");
+        printf("1. Add Reading\n");
+        printf("2. View All Readings\n");
+        printf("3. Search Reading by Sl.No\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                if(count < 100)
+                {
+                    printf("Enter voltage: ");
+                    scanf("%f", &r[count].voltage);
+
+                    printf("Enter current: ");
+                    scanf("%f", &r[count].current);
+
+                    if(r[count].current != 0)
+                    {
+                        r[count].sno = count + 1;
+
+                        r[count].resistance =
+                        r[count].voltage / r[count].current;
+
+                        printf("\nReading added successfully!\n");
+                        printf("Serial Number: %d\n", r[count].sno);
+
+                        count++;
+                    }
+                    else
+                    {
+                        printf("Error! Current cannot be zero.\n");
+                    }
+                }
+                else
+                {
+                    printf("Storage is full!\n");
+                }
+                break;
+
+            case 2:
+                if(count == 0)
+                {
+                    printf("No readings available.\n");
+                }
+                else
+                {
+                    printf("\nSl.No.\tVoltage\tCurrent\tResistance\n");
+
+                    for(i = 0; i < count; i++)
+                    {
+                        printf("%d\t%.2f\t%.2f\t%.2f\n",
+                        r[i].sno,
+                        r[i].voltage,
+                        r[i].current,
+                        r[i].resistance);
+                    }
+                }
+                break;
+
+            case 3:
+                printf("Enter serial number to search: ");
+                scanf("%d", &search);
+
+                found = 0;
+
+                for(i = 0; i < count; i++)
+                {
+                    if(r[i].sno == search)
+                    {
+                        printf("\nReading found!\n");
+                        printf("Sl.No.: %d\n", r[i].sno);
+                        printf("Voltage: %.2f V\n", r[i].voltage);
+                        printf("Current: %.2f A\n", r[i].current);
+                        printf("Resistance: %.2f Ohm\n",
+                        r[i].resistance);
+
+                        found = 1;
+                        break;
+                    }
+                }
+
+                if(found == 0)
+                {
+                    printf("Reading not found!\n");
+                }
+                break;
+
+            case 4:
+                printf("Exiting program...\n");
+                break;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+
+    } while(choice != 4);
+
+    return 0;
+}
